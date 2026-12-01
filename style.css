@@ -1,0 +1,48 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 "Segoe UI", system-ui, Arial, sans-serif; background: #f1f5f9; color: #0f172a; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 24px; background: #0f766e; color: #fff; }
+.top h1 { margin: 0; font-size: 21px; }
+.top .month input { margin-left: 8px; padding: 5px 8px; border-radius: 6px; border: 0; font: inherit; }
+main { max-width: 1100px; margin: 0 auto; padding: 20px; display: grid; gap: 16px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; }
+h2 { margin: 0 0 12px; font-size: 17px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.stat span { color: #64748b; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+.stat b { display: block; font-size: 28px; }
+.pos { color: #047857; } .negc { color: #b91c1c; } .neg { color: #b91c1c; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.row { display: flex; gap: 12px; align-items: flex-end; } .row > label { flex: 1; }
+.row.head { justify-content: space-between; align-items: center; margin-bottom: 8px; } .row.head h2 { margin: 0; }
+label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 10px; }
+input, select { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; background: #fff; }
+button, .file { padding: 7px 14px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; font: inherit; cursor: pointer; font-weight: 600; font-size: 13px; }
+button.primary { background: #0f766e; color: #fff; border-color: #0f766e; }
+.buttons { display: flex; gap: 8px; }
+.file { display: inline-block; margin: 0; } .file input { display: none; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.budget { margin-bottom: 12px; } .budget .row { justify-content: space-between; align-items: baseline; font-size: 14px; }
+.bar { height: 9px; border-radius: 9px; background: #e2e8f0; overflow: hidden; margin: 4px 0 2px; }
+.bar span { display: block; height: 100%; background: #10b981; }
+.budget.warn .bar span { background: #f59e0b; } .budget.over .bar span { background: #ef4444; }
+.budget small { color: #64748b; } .budget.over small { color: #b91c1c; font-weight: 600; }
+.chart { min-height: 280px; } .chart canvas { max-height: 300px; }
+.filters { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 10px; margin-bottom: 10px; }
+.filters input, .filters select { margin: 0; }
+.check { display: flex; align-items: center; gap: 6px; margin: 0; } .check input { width: auto; margin: 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+th { color: #64748b; font-size: 12px; text-transform: uppercase; }
+.amt { text-align: right; white-space: nowrap; font-weight: 700; } td.amt.income { color: #047857; } td.amt.expense { color: #b91c1c; }
+.chip { padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #fee2e2; color: #991b1b; }
+.chip.income { background: #d1fae5; color: #065f46; }
+.actions { white-space: nowrap; text-align: right; } .actions button { padding: 3px 9px; margin-left: 4px; }
+.muted { color: #64748b; }
+dialog { border: 0; border-radius: 12px; padding: 20px 22px; max-width: 560px; width: 92%; }
+dialog::backdrop { background: rgba(15, 23, 42, .45); }
+.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 12px; }
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+#toast.show { opacity: 1; } #toast.err { background: #b91c1c; }
+@media (max-width: 760px) {
+  .cards, .two { grid-template-columns: 1fr; } .filters { grid-template-columns: 1fr 1fr; } .grid { grid-template-columns: 1fr 1fr; }
+  .stat b { font-size: 22px; } th:nth-child(3), td:nth-child(3) { display: none; }
+}

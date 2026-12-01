@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Expense Tracker</h1>
+    <label class="month">Month <input type="month" id="month"></label>
+  </header>
+
+  <main>
+    <section class="cards">
+      <div class="card stat"><span>Income</span><b id="income" class="pos">₹0</b></div>
+      <div class="card stat"><span>Expenses</span><b id="expense" class="negc">₹0</b></div>
+      <div class="card stat"><span>Balance</span><b id="balance">₹0</b></div>
+    </section>
+
+    <section class="two">
+      <form id="entry" class="card" novalidate>
+        <h2>Add a transaction</h2>
+        <div class="row">
+          <label>Type
+            <select id="type"><option value="expense">Expense</option><option value="income">Income</option></select>
+          </label>
+          <label>Amount (₹) <input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="250"></label>
+        </div>
+        <div class="row">
+          <label>Category <select id="category"></select></label>
+          <label>Date <input id="date" type="date"></label>
+        </div>
+        <label>Note <input id="note" maxlength="120" placeholder="Canteen lunch"></label>
+        <div class="buttons">
+          <button id="save" class="primary">Add</button>
+          <button id="cancel" type="button" hidden>Cancel</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <div class="row head"><h2>Monthly budgets</h2><button id="edit-budgets" type="button">Set budgets</button></div>
+        <div id="budgets"></div>
+      </div>
+    </section>
+
+    <section class="two">
+      <div class="card chart"><canvas id="pie"></canvas></div>
+      <div class="card chart"><canvas id="trend"></canvas></div>
+    </section>
+
+    <section class="card">
+      <div class="row head">
+        <h2>History</h2>
+        <div class="tools">
+          <button id="export-csv" type="button">Export CSV</button>
+          <button id="export-json" type="button">Export backup</button>
+          <label class="file">Restore backup<input id="import-json" type="file" accept=".json,application/json"></label>
+        </div>
+      </div>
+      <div class="filters">
+        <select id="f-type"><option value="">Income and expenses</option><option value="income">Income</option><option value="expense">Expenses</option></select>
+        <select id="f-category"></select>
+        <input id="f-text" placeholder="Search notes">
+        <label class="check"><input type="checkbox" id="show-all"> All months</label>
+      </div>
+      <table>
+        <thead><tr><th>Date</th><th>Category</th><th>Note</th><th class="amt">Amount</th><th></th></tr></thead>
+        <tbody id="history"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <dialog id="budget-dialog">
+    <form id="budget-form">
+      <h2>Monthly budget per category</h2>
+      <p class="muted">Leave a box empty for no limit. You'll see a warning at 80% and red above 100%.</p>
+      <div id="budget-fields" class="grid"></div>
+      <div class="buttons"><button class="primary">Save budgets</button><button type="button" id="close-budgets">Cancel</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+
+  <script src="lib/chart.umd.min.js"></script>
+  <script src="js/ledger.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
